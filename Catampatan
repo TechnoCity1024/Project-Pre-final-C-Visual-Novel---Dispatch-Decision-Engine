@@ -1,0 +1,236 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+bool isMerciful = false;
+int Blazer_Impression_Score = 0;
+bool isRomanticTensionActive = false;
+
+int totalScore = 0;
+bool streetFightFailed = false;
+
+void scene_interrogation();
+void scene_street_fight();
+void scene_bar_flambae();
+void scene_billboard();
+void scene_combat_toxic();
+void epilogue_summary();
+
+int main() {
+    
+    cout << "=== Dispatch Decision Engine: Episode 1 (text) ===" << endl << endl;
+
+    scene_interrogation();
+    scene_street_fight();
+    scene_bar_flambae();
+    scene_billboard();
+    scene_combat_toxic();
+
+    epilogue_summary();
+
+    return 0;
+}
+
+void scene_interrogation() {
+    
+    int choice;
+    
+    cout << "Scene 1: Apartment Interrogation" << endl;
+    cout << "A Soothing Goon dangles from a ledge. What will you do?" << endl << endl;
+    cout << "1. Pull him back" << endl;
+    cout << "2. Let him drop" << endl << endl;
+    cout << "Choose 1 or 2: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        
+        isMerciful = true;
+        totalScore += 10;
+        cout << "You pull him back. Your conscience has grown something inside you." << endl << endl;
+    }
+    
+    else {
+        isMerciful = false;
+        totalScore += 5;
+        cout << "You let him fall... so was your conscience." << endl << endl;
+    }
+}
+
+void scene_street_fight() {
+    
+    int choice;
+    
+    cout << "Scene 2: Street Fight" << endl;
+    cout << "A thug swings a crowbar. How do you strike?" << endl << endl;
+    cout << "1. Right Hand Punch" << endl;
+    cout << "2. Left Hand Punch" << endl << endl;
+    cout << "Choose 1 or 2: ";
+    cin >> choice;
+    
+
+    if (choice == 1) {
+        streetFightFailed = true;
+        totalScore -= 5;
+        cout << "You went for the right hand punch, but you were countered and hit with the crowbar." << endl;
+        cout << "Temporary setback: your arm is bruised." << endl << endl;
+    }
+    
+    else {
+        streetFightFailed = false;
+        totalScore += 8;
+        cout << "Left hand lands perfectly. Attacker is knocked out." << endl << endl;
+    }
+    
+}
+
+void scene_bar_flambae() {
+    
+    int choice;
+    
+    cout << "Scene 3: Superhero Bar (Flambae)" << endl;
+    cout << "Flambae bursts into flames unexpectedly. What will you do?" << endl << endl;
+    cout << "1. Throw water" << endl;
+    cout << "2. Throw alcohol" << endl << endl;
+    cout << "Choose 1 or 2: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        Blazer_Impression_Score += 2;
+        totalScore += 2;
+        cout << "As you wet the flames, people's reaction were calm." << endl << endl;
+    }
+    
+    else {
+        Blazer_Impression_Score += 6;
+        totalScore += 6;
+        cout << "As you splash alcohol, the scene becomes chaotic and unforgettable." << endl << endl;
+    }
+}
+
+void scene_billboard() {
+    
+    int choice;
+    
+    cout << "Scene 4: Billboard Moment (Blonde Blazer)" << endl;
+    cout << "On a rooftop billboard, there's a quiet moment with Blonde Blazer." << endl << endl;
+    cout << "1. Kiss" << endl;
+    cout << "2. Let it pass" << endl << endl;
+    cout << "Choose 1 or 2: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        isRomanticTensionActive = true;
+        totalScore += 7;
+        cout << "You choose vulnerability: a kiss that makes the romance track opens." << endl << endl;
+    }
+    
+    else {
+        isRomanticTensionActive = false;
+        totalScore += 3;
+        cout << "You let it pass as the tension remains, but no pressure." << endl << endl;
+    }
+}
+
+void scene_combat_toxic() {
+    
+    int choice;
+    
+    cout << "Scene 5: Combat Decision: Toxic" << endl;
+    cout << "Toxic taunts you. Do you use a flashy move or a brutal stomp?" << endl << endl;
+    cout << "1. Punt" << endl;
+    cout << "2. Stomp" << endl << endl;
+    cout << "Choose 1 or 2: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        
+        if (isMerciful) {
+            cout << "You punt in a playful way, showing restraint even while theatrical." << endl;
+            totalScore += 6;
+        }
+        
+        else {
+            cout << "You punt — risky but showy; Toxic laughs, then stumbles." << endl;
+            totalScore += 4;
+        }
+        
+    }
+    
+    else {
+        
+        if (isMerciful) {
+            cout << "You stomp reluctantly — your mercy makes you hesitate before finishing it." << endl;
+            totalScore += 3;
+        }
+        
+        else {
+            cout << "You stomp without remorse; intimidation secures the win." << endl;
+            totalScore += 8;
+        }
+    }
+
+    cout << endl;
+}
+
+void epilogue_summary() {
+    
+    cout << "=== Epilogue Summary ===" << endl;
+
+    if (isMerciful) {
+        cout << "Robert's mercy shaped his path. He leans toward companionship." << endl;
+    }
+    
+    else {
+        cout << "Robert's choice was realistic. He focuses more on his reputation." << endl;
+    }
+
+    cout << "Blonde Blazer's impression score: " << Blazer_Impression_Score << ". ";
+    
+    if (Blazer_Impression_Score >= 6) {
+        cout << "She remembers a dramatic and unforgettable moment in the bar." << endl;
+    }
+    
+    else if (Blazer_Impression_Score >= 3) {
+        cout << "She noticed Robert, but the moment was mixed." << endl;
+    }
+    
+    else {
+        cout << "She barely registered the encounter." << endl;
+    }
+
+    if (isRomanticTensionActive) {
+        cout << "A romantic track opened between Robert and Blonde Blazer." << endl;
+    }
+    
+    else {
+        cout << "Romantic tension remains unresolved. Future choices may change this." << endl;
+    }
+
+    if (streetFightFailed) {
+        cout << "The street fight setback affected Robert's short-term standing." << endl;
+    }
+    
+    else {
+        cout << "Robert's street tactics proved effective in the moment." << endl;
+    }
+
+    cout << "Total Score: " << totalScore << "." << endl;
+
+    if (totalScore >= 30) {
+        cout << "Epilogue: Pivot achieved! Robert moves towards an influential dispatcher role, respected for both action and judgment." << endl;
+    }
+    
+    else if (totalScore >= 15) {
+        cout << "Epilogue: Robert is in transition. The Pivot is partial and uncertain." << endl;
+    }
+    
+    else {
+        cout << "Epilogue: Robert remains in the field. More decisions will be needed to pivot." << endl;
+    }
+
+    cout << "=== End of Episode 1 ===" << endl;
+}
+
+
+
